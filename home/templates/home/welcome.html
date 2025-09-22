@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Welcome to the Home Page!</h1>
+    <p>Current time: {{ current_time }}</p>
+    <p><a class="btn btn-primary" href="{% url 'notes:list' %}">Go to Notes List</a></p>
+
+    <h2 class="my-5">Features:</h2>
+    {% include "home/features.html" %}
+    
+{% endblock %}

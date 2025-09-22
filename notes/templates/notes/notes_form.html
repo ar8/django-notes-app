@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Create a New Note</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary mt-3">Save</button>
+            <button type="button" onclick="location.href='{% url 'notes:list' %}'" class="btn btn-secondary mt-3">Cancel</button>
+        </div>
+    </form>
+    
+
+    {% comment %} Display form errors if they exist {% endcomment %}
+    {% if form.errors %}
+        <div class="errorlist alert alert-danger my-5">
+            <ul>
+                {% for field, errors in form.errors.items %}
+                    <li>{{ errors|join:", " }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+{% endblock %}

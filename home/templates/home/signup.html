@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Sign Up</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Sign Up</button>
+  </form>
+
+  {% comment %} Display form errors if they exist {% endcomment %}
+    {% if form.errors %}
+        <div class="errorlist alert alert-danger my-5">
+            <ul>
+                {% for field, errors in form.errors.items %}
+                    <li>{{ errors|join:", " }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+    <p>Already have an account? <a href="{% url 'login' %}">Log in here</a>.</p>
+{% endblock %}  

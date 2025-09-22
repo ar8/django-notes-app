@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="border rounded -mt-2 p-4 shadow">
+    <h1 class="my-5">{{ note.title }}</h1>
+    <p>{{ note.content }}</p>
+    <p>Created at: {{ note.created_at }}</p>
+    <p>Updated at: {{ note.updated_at }}</p>
+    <p>Likes: {{ note.likes }}</p>
+</div>
+{% endblock %}
+

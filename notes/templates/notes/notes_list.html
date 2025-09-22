@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="text-center my-5">Notes List</h1>
+    {% comment %} <a class="btn btn-success" href="{% url 'notes:create' %}">Create New Note</a> {% endcomment %}
+    
+    <div>Total Notes: {{ notes|length }}</div>
+    <div> <a class="btn btn-success" href="{% url 'notes:create' %}">Create New Note</a> </div>
+    <div class="container my-4">
+        <div class="row row-cols-3 g-2">
+            {% for note in notes %}
+            <div class="col">
+                <div class="p-3 border"> 
+                    <h5>{{ note.title }}</h5>
+                    <p>{{ note.content|truncatewords:30 }}</p>
+                    
+                    {% comment %} action buttons {% endcomment %}
+                    <a href="{% url 'notes:detail' note.id %}" class="btn btn-info">View</a>
+                    <a href="{% url 'notes:edit' note.id %}" class="btn btn-warning">Edit</a>
+                    <a href="{% url 'notes:delete' note.id %}" class="btn btn-danger">Delete</a>
+                    <form action="{% url 'notes:like' note.id %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-primary">
+                            <i class="fas fa-thumbs-up"></i> {{ note.likes }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+{% endblock %}
